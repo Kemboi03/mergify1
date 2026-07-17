@@ -1,2 +1,11 @@
 queue_rules:
-  - name: .mergify.yml
+  - name: default
+    conditions: []
+
+pull_request_rules:
+  - name: auto queue
+    conditions:
+      - base=main
+    actions:
+      queue:
+        name: default
